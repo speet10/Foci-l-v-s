@@ -77,9 +77,11 @@ button:active{transform:translateY(2px);box-shadow:none}
 .who.gone{pointer-events:none}.who.fade svg,.who.fade .plank{opacity:0}.who .plank{transition:opacity var(--fade,.35s) ease-in-out}
 @media (max-height:520px){.lvs button{min-height:72px;font-size:19px}}
 .pls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
-.pls button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 6px;background:#2a1a100a;color:var(--ink);box-shadow:none;border:2px solid #2a1a101f;font-size:19px}
-.pls button.sel{border-color:var(--gold);background:#f2c14e22}
-.pimg{width:min(120px,24vw,26vh);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:900 44px Barlow,sans-serif;color:#fff;overflow:hidden;box-shadow:0 4px 12px #0002}
+.pls button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 6px;background-size:cover;background-position:center;background-color:#f1f3f0;color:var(--ink);box-shadow:none;border:2px solid #2a1a101f;font-size:19px}
+.pls button.sel{border-color:var(--gold);box-shadow:0 0 0 3px #ffcc00}
+.pls .pn{background:#fffffff0;border-radius:6px;padding:2px 12px}
+#players.custombg,#celeb.custombg{background-size:cover!important;background-position:center!important}
+.pimg{width:min(120px,24vw,26vh);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:800 44px Barlow,sans-serif;color:#0d6b3a;background:#fff;border:3px solid #fff;overflow:hidden;box-shadow:0 4px 14px #0003}
 .pimg img,#cimg img{width:100%;height:100%;object-fit:cover}
 #celeb{position:fixed;top:0;left:0;right:0;height:var(--app-h,100dvh);z-index:26;display:grid;place-items:center;background:repeating-linear-gradient(90deg,#3d9a4b 0 8%,#47a755 8% 16%);padding:16px}
 #celeb[hidden]{display:none}.cbox{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
@@ -149,7 +151,8 @@ textarea{min-height:120px;user-select:text;-webkit-user-select:text}
 input[type=text]{user-select:text;-webkit-user-select:text}
 .sl{display:grid;grid-template-columns:10em minmax(0,1fr) 4em;gap:10px;align-items:center;font-weight:700}
 .sl input{accent-color:var(--red);width:100%}.sl output{text-align:right;font-variant-numeric:tabular-nums}
-#plset{display:grid;gap:10px}.prow{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;border:1px solid #2a1a1022;border-radius:14px;padding:8px}.prow .pimg{width:64px;font-size:26px}.prow .row{margin:4px 0}.prow input[type=text]{max-width:260px}.prow small{opacity:.75}
+#plset{display:grid;gap:10px}.prow{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;border:1px solid #2a1a1022;border-radius:14px;padding:8px}.prow .pimg{width:64px;font-size:26px;border-color:#e3e7e2}.prow .row{margin:4px 0}.prow input[type=text]{max-width:260px}.prow small{opacity:.75}
+.upg{display:inline-flex;gap:4px}.upg button{min-width:44px;padding:8px 12px}
 .upl{display:inline-flex;align-items:center;background:#2a1a100d;color:var(--ink);box-shadow:none;border:1px solid #2a1a1033}
 #ownlist{display:grid;gap:6px;margin:6px 0}#ownlist .row{margin:0;justify-content:space-between;border:1px solid #2a1a1022;border-radius:12px;padding:4px 4px 4px 12px}#ownlist span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
 #txts{display:grid;gap:10px}.tx{display:grid;gap:4px;font-weight:700;font-size:14px}
@@ -243,9 +246,12 @@ button.alt{border-radius:8px}
     <div class="row"><button id="doPaste">Lista betöltése</button><button class="alt" id="copyList">Lista másolása</button></div>
   </section>
   <section>
-    <h3>Kezdőlap háttere</h3>
-    <p>Tölts fel egy saját képet a kezdőlap hátterének. A felirat olvashatósága miatt a kép kicsit sötétítve jelenik meg.</p>
+    <h3>Hátterek</h3>
+    <p>Kezdőlap: a felirat olvashatósága miatt a kép kicsit sötétítve jelenik meg.</p>
     <div class="row"><label class="btn upl">Háttérkép feltöltése<input type="file" accept="image/*" id="bgfile" hidden></label><button class="alt" id="bgdel">Eredeti háttér</button><span id="bgstat"></span></div>
+    <p>Játékosválasztó képernyő háttere:</p>
+    <div class="row"><label class="btn upl">Háttérkép feltöltése<input type="file" accept="image/*" id="pbgfile" hidden></label><button class="alt" id="pbgdel">Eredeti háttér</button></div>
+    <p>A játékosok kártyájának és gól-képernyőjének hátterét lent, a Játékosok résznél töltheted fel.</p>
   </section>
   <section>
     <h3>Játékosok</h3>
@@ -328,7 +334,7 @@ setH();addEventListener('resize',setH);addEventListener('orientationchange',()=>
 const LS='foci-celvadaszat-v1';
 const GIFTS=["👵🥇", "🍐🌾", "🌫️☁️", "🌚🌅", "🥇🥜", "👧🥚", "🌚🌅", "🥜💔🩴", "🧣🤎", "🧘‍♀️🥛", "🪵🍊🫖+🍎🫖", "🍫🎅", "🍇🥤🧚📖", "🍑🍺", "🥭🍺", "💆‍♀️🎭", "👁️🖌️🎨", "👁️🖌️🎨", "📕", "📗", "📘", "👧🥚", "👧🥚", "👧🥚"];
 const DEF={gifts:GIFTS.slice(),fixed:Array(24).fill(false),assign:{},best:null,opened:{},warm:[false,false],order:null,
-  opt:{daily:false,tap:true,shuffle:true,auto:12,sound:true,rounds:2,draw:true,music:true,song:'',songV:2,vol:.35,goal:80,musName:'',reps:10,own:[],level:'easy',bi:{nutcracker:false,jingle:false,silent:false},player:'szoboszlai',pn:{},pm:{}},bestBy:{easy:null,med:null,hard:null},txt:{},
+  opt:{daily:false,tap:true,shuffle:true,auto:12,sound:true,rounds:2,draw:true,music:true,song:'',songV:2,vol:.35,goal:80,musName:'',reps:10,own:[],level:'easy',bi:{nutcracker:false,jingle:false,silent:false},player:'szoboszlai',pn:{},pm:{},has:{}},bestBy:{easy:null,med:null,hard:null},txt:{},
   cam:{corners:null,hMin:190,hMax:255,sMin:.4,vMin:.16,minPx:4,persist:350}};
 let S=null;try{S=JSON.parse(localStorage.getItem(LS))}catch(e){}
 S=Object.assign(JSON.parse(JSON.stringify(DEF)),S||{});
@@ -337,7 +343,7 @@ if(!Array.isArray(S.gifts)||S.gifts.length!==24||S.gifts.every(g=>/^\d+\. meglep
 if(!Array.isArray(S.fixed)||S.fixed.length!==24)S.fixed=Array(24).fill(false);
 if(!S.assign||typeof S.assign!=='object')S.assign={};for(const n in S.opened)if(S.assign[n]==null)S.assign[n]=n-1;
 if(!S.txt||typeof S.txt!=='object')S.txt={};
-if(!S.opt.pn||typeof S.opt.pn!=='object')S.opt.pn={};if(!S.opt.pm||typeof S.opt.pm!=='object')S.opt.pm={};
+if(!S.opt.pn||typeof S.opt.pn!=='object')S.opt.pn={};if(!S.opt.pm||typeof S.opt.pm!=='object')S.opt.pm={};if(!S.opt.has||typeof S.opt.has!=='object')S.opt.has={};
 try{const A=JSON.parse(localStorage.getItem('advent-celvadaszat-v1'));if(A&&A.cam&&A.cam.corners&&!S.cam.corners)S.cam=Object.assign({},S.cam,A.cam)}catch(e){}
 if(!Array.isArray(S.opt.own))S.opt.own=[];if(!S.opt.bi||typeof S.opt.bi!=='object')S.opt.bi={nutcracker:true,jingle:true,silent:true};
 if(!S.bestBy||typeof S.bestBy!=='object')S.bestBy={easy:null,med:null,hard:null};if(S.best&&!S.bestBy.easy){S.bestBy.easy=S.best}
@@ -491,8 +497,12 @@ function warmAnim(ts){wraf=0;if(view!=='warm'||W.phase==='done')return;const cfg
   wraf=requestAnimationFrame(warmAnim)}
 function startAnim(){const c=LV[W.level];wlast=0;if(!wraf&&(c.sp||c.blink||W.phase==='goal'))wraf=requestAnimationFrame(warmAnim)}
 async function renderPlayers(){const box=$('#plBtns');
-  box.innerHTML=PLAYERS.map(p=>`<button class="${p.k===S.opt.player?'sel':''}" data-pl="${p.k}"><span class="pimg" data-pi="${p.k}" style="background:${p.c}">${esc(pname(p.k).slice(0,1))}</span>${esc(pname(p.k))}</button>`).join('');
-  $('#players').hidden=false;for(const p of PLAYERS){const b=await idbGet('img:'+p.k);const el=box.querySelector(`[data-pi="${p.k}"]`);if(b&&el)el.innerHTML=`<img src="${URL.createObjectURL(b)}" alt="">`}}
+  box.innerHTML=PLAYERS.map(p=>`<button class="${p.k===S.opt.player?'sel':''}" data-pl="${p.k}"><span class="pimg" data-pi="${p.k}">${esc(pname(p.k).slice(0,1))}</span><span class="pn">${esc(pname(p.k))}</span></button>`).join('');
+  const ov=$('#players');ov.hidden=false;await setBg(ov,'pbg','linear-gradient(#0005,#0005)');
+  for(const p of PLAYERS){const b=await idbGet('img:'+p.k),el=box.querySelector(`[data-pi="${p.k}"]`);if(b&&el)el.innerHTML=`<img src="${URL.createObjectURL(b)}" alt="">`;
+    const cb=await idbGet('card:'+p.k),bt=box.querySelector(`[data-pl="${p.k}"]`);if(cb&&bt)bt.style.backgroundImage=`url("${URL.createObjectURL(cb)}")`}}
+async function setBg(el,key,shade){const b=await idbGet(key);if(el._bgu){URL.revokeObjectURL(el._bgu);el._bgu=null}
+  if(b){el._bgu=URL.createObjectURL(b);el.style.backgroundImage=`${shade?shade+',':''}url("${el._bgu}")`;el.classList.add('custombg')}else{el.style.backgroundImage='';el.classList.remove('custombg')}}
 $('#plBtns').addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(!b)return;S.opt.player=b.dataset.pl;save();$('#players').hidden=true;renderLevels()});
 $('#plClose').addEventListener('click',()=>{$('#players').hidden=true});
 function renderLevels(){const cur=LV[S.opt.level]?S.opt.level:'easy';
@@ -541,7 +551,8 @@ function warmShot(id){if(W.phase==='done')return false;W.shots++;
 let celebEl=null,celebT=null,celebUrl=null;
 async function celebrate(){W.phase='done';$('#toast').hidden=true;const p=PL(),c=$('#celeb'),box=$('#cimg');$('#cname').textContent=`${T('goal')} ${pname(p.k)}!`;
   const img=await idbGet('img:'+p.k);if(celebUrl)URL.revokeObjectURL(celebUrl);celebUrl=null;
-  if(img){celebUrl=URL.createObjectURL(img);box.style.background='';box.innerHTML=`<img src="${celebUrl}" alt="">`}else{box.style.background=p.c;box.textContent=pname(p.k).slice(0,1)}
+  if(img){celebUrl=URL.createObjectURL(img);box.style.background='';box.innerHTML=`<img src="${celebUrl}" alt="">`}else{box.style.background='#fff';box.style.color='#0d6b3a';box.textContent=pname(p.k).slice(0,1)}
+  await setBg(c,'cbg:'+p.k,'');
   c.hidden=false;confetti();relearn();const m=await idbGet('mus:'+p.k);
   if(m&&audio()){if(!celebEl){celebEl=new Audio();celebEl.setAttribute('playsinline','');celebEl.addEventListener('ended',endCeleb);try{const sn=ac.createMediaElementSource(celebEl);sn.connect(ac.destination)}catch(e){}}
     musStop();celebEl.src=URL.createObjectURL(m);celebEl.currentTime=0;celebEl.play().catch(()=>{celebT=setTimeout(endCeleb,7000)})}
@@ -747,9 +758,9 @@ function renderSettings(){camUI();
   $('#gifts').innerHTML=S.gifts.map((g,i)=>`<div class="gr" data-i="${i}"><span class="hd" aria-label="Húzd a sorrendhez"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><circle cx="7" cy="5" r="1.7"/><circle cx="13" cy="5" r="1.7"/><circle cx="7" cy="10" r="1.7"/><circle cx="13" cy="10" r="1.7"/><circle cx="7" cy="15" r="1.7"/><circle cx="13" cy="15" r="1.7"/></svg></span><span class="no">${i+1}.</span><input type="text" data-i="${i}" class="${used.has(i)?'done':''}" value="${esc(g)}"><label class="fx"><input type="checkbox" data-f="${i}"${S.fixed[i]?' checked':''}>fix</label></div>`).join('');
   $('#txts').innerHTML=TXT.map(([k,l])=>`<label class="tx"><span>${l}</span><input type="text" data-tk="${k}" value="${esc(T(k))}"></label>`).join('');
   $('#o-song').innerHTML=(plist().length?'':'<option value="">– nincs zene a listában –</option>')+plist().map(t=>`<option value="${esc(t.k)}">${esc(t.name)}</option>`).join('');$('#o-song').value=plist().some(t=>t.k===S.opt.song)?S.opt.song:(plist()[0]?plist()[0].k:'');$('#o-reps').value=String(S.opt.reps);
-  $('#plset').innerHTML=PLAYERS.map(p=>`<div class="prow"><span class="pimg" data-pi="${p.k}" style="background:${p.c}">${esc(pname(p.k).slice(0,1))}</span><div>
+  $('#plset').innerHTML=PLAYERS.map(p=>`<div class="prow"><span class="pimg" data-pi="${p.k}">${esc(pname(p.k).slice(0,1))}</span><div>
     <div class="row"><input type="text" data-pn="${p.k}" value="${esc(pname(p.k))}" aria-label="Név"></div>
-    <div class="row"><label class="btn upl">Kép<input type="file" accept="image/*" data-up="img:${p.k}" hidden></label><label class="btn upl">Gól-zene<input type="file" data-up="mus:${p.k}" hidden></label>${S.opt.pm[p.k]?`<button class="alt" data-rm="mus:${p.k}">Zene törlése</button>`:''}</div>
+    <div class="row">${[['img','Kép'],['card','Kártya háttere'],['cbg','Gól-képernyő háttere'],['mus','Gól-zene']].map(([t,l])=>{const key=t+':'+p.k,has=t==='mus'?!!S.opt.pm[p.k]:!!S.opt.has[key];return `<span class="upg"><label class="btn upl">${l}${has?' ✓':''}<input type="file"${t==='mus'?'':' accept="image/*"'} data-up="${key}" hidden></label>${has?`<button class="alt" data-rm="${key}" aria-label="${l} törlése">×</button>`:''}</span>`}).join('')}</div>
     <small>${S.opt.pm[p.k]?'Gól-zene: '+esc(S.opt.pm[p.k]):'Még nincs gól-zene'}</small></div></div>`).join('');
   (async()=>{for(const p of PLAYERS){const b=await idbGet('img:'+p.k);const el=$(`#plset [data-pi="${p.k}"]`);if(b&&el)el.innerHTML=`<img src="${URL.createObjectURL(b)}" alt="">`}})();
   $('#bilist').innerHTML=BUILTIN.map(t=>`<label class="chk"><input type="checkbox" data-bi="${t.k}"${S.opt.bi[t.k]!==false?' checked':''}>${t.name}</label>`).join('');
@@ -782,15 +793,19 @@ async function applyBg(){const b=await idbGet('bg'),h=$('#v-home');if(bgUrl){URL
   if(b){bgUrl=URL.createObjectURL(b);h.style.backgroundImage=`linear-gradient(#0008,#0004 45%,#0008),url("${bgUrl}")`;h.classList.add('custombg')}else{h.style.backgroundImage='';h.classList.remove('custombg')}
   const st=$('#bgstat');if(st)st.textContent=b?'Saját háttér beállítva.':''}
 applyBg();
+(async()=>{let ch=0;for(const p of PLAYERS){const k='img:'+p.k;if(!S.opt.has[k]&&await idbGet(k)){S.opt.has[k]=true;ch=1}}if(ch)save()})();
 $('#bgfile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;if(!/^image\//.test(f.type)){toast('Ez nem képfájl.');return}
   try{await idbSet('bg',f);await applyBg();toast('Háttérkép elmentve.')}catch(err){toast('Nem sikerült elmenteni (lehet, hogy túl nagy).')}});
+$('#pbgfile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;if(!/^image\//.test(f.type)){toast('Ez nem képfájl.');return}
+  try{await idbSet('pbg',f);toast('Háttérkép elmentve.')}catch(err){toast('Nem sikerült elmenteni (lehet, hogy túl nagy).')}});
+$('#pbgdel').addEventListener('click',async()=>{await idbDel('pbg');toast('Eredeti háttér visszaállítva.')});
 $('#bgdel').addEventListener('click',async()=>{await idbDel('bg');await applyBg();toast('Eredeti háttér visszaállítva.')});
 $('#plset').addEventListener('input',e=>{const k=e.target.dataset.pn;if(!k)return;S.opt.pn[k]=e.target.value;save()});
 $('#plset').addEventListener('change',async e=>{const key=e.target.dataset.up;if(!key)return;const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const[kind,k]=key.split(':');
-  if(kind==='img'&&!/^image\//.test(f.type)){toast('Ez nem képfájl.');return}
+  if(kind!=='mus'&&!/^image\//.test(f.type)){toast('Ez nem képfájl.');return}
   if(kind==='mus'&&!(/^(audio|video)\//.test(f.type)||/\.(mp3|m4a|aac|wav|flac|ogg|opus|mp4|mov)$/i.test(f.name))){toast('Ez nem zenefájl.');return}
-  try{await idbSet(key,f);if(kind==='mus')S.opt.pm[k]=f.name.replace(/\.[^.]+$/,'');save();renderSettings();toast(kind==='img'?'Kép elmentve.':'Gól-zene elmentve.')}catch(err){toast('Nem sikerült elmenteni (lehet, hogy túl nagy).')}});
-$('#plset').addEventListener('click',async e=>{const b=e.target.closest('[data-rm]');if(!b)return;const key=b.dataset.rm,[,k]=key.split(':');await idbDel(key);delete S.opt.pm[k];save();renderSettings();toast('Gól-zene törölve.')});
+  try{await idbSet(key,f);if(kind==='mus')S.opt.pm[k]=f.name.replace(/\.[^.]+$/,'');else S.opt.has[key]=true;save();renderSettings();toast(kind==='mus'?'Gól-zene elmentve.':'Kép elmentve.')}catch(err){toast('Nem sikerült elmenteni (lehet, hogy túl nagy).')}});
+$('#plset').addEventListener('click',async e=>{const b=e.target.closest('[data-rm]');if(!b)return;const key=b.dataset.rm,[,k]=key.split(':');await idbDel(key);if(key.startsWith('mus:'))delete S.opt.pm[k];else delete S.opt.has[key];save();renderSettings();toast('Törölve.')});
 $('#bilist').addEventListener('change',e=>{const k=e.target.dataset.bi;if(!k)return;S.opt.bi[k]=e.target.checked;if(!plist().some(t=>t.k===S.opt.song))S.opt.song=plist()[0]?plist()[0].k:'';save();renderSettings();musRestart();if(!plist().length)toast('Nincs zene a listában – adj hozzá sajátot, vagy pipálj be egy dallamot.')});
 $('#o-reps').addEventListener('change',e=>{S.opt.reps=+e.target.value;save()});
 $('#ownlist').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del;await idbDel('song:'+id);S.opt.own=S.opt.own.filter(o=>o.id!==id);if(S.opt.song==='own:'+id)S.opt.song='nutcracker';save();renderSettings();musRestart();toast('Zene törölve.')});
