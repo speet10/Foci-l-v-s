@@ -7,28 +7,28 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Focilövölde">
-<meta name="theme-color" content="#fffaf2">
+<meta name="theme-color" content="#f6f8f5">
 <title>Focis célvadászat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: meleg, játékos karácsonyi este gyerekeknek, kivetítve a falra
    IDEA: régi fa adventi naptár + vásári céllövölde
    PICTURE: maga a játéktér – két figura a színpadon, 24 céltábla-ajtó
-   COLOUR and TYPE: fenyőzöld alap, meggypiros, arany, krém; KÉK SZÍN SEHOL (az a lövedéké). Mountains of Christmas + Nunito
+   COLOUR and TYPE: fenyőzöld alap, meggypiros, arany, krém; KÉK SZÍN SEHOL (az a lövedéké). Mountains of Christmas + Barlow
    LAYOUT: teljes képernyő, vékony fejléc, a játéktér kitölti a többit */
-:root{--paper:#fffaf2;--pine:#0f2419;--pine2:#1c3d2b;--red:#c8102e;--red2:#8e0b20;--gold:#f2c14e;--cream:#fff4e0;--ink:#2a1a10;color-scheme:light}
+:root{--paper:#f6f8f5;--pine:#0f2419;--pine2:#1c3d2b;--red:#0d6b3a;--red2:#084a28;--gold:#ffcc00;--cream:#fff4e0;--ink:#14181a;color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;background:#fffaf2}
-body{background:var(--paper);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+html,body{margin:0;height:100%;overflow:hidden;background:#f6f8f5}
+body{background:var(--paper);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 body::before{display:none;content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#fff 1.5px,transparent 2px);background-size:90px 90px,150px 150px;background-position:10px 20px,60px 80px}
 .view{position:fixed;top:0;left:0;right:0;height:var(--app-h,100dvh);display:none;flex-direction:column;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
 .view.on{display:flex}
-h1,h2{font-family:'Mountains of Christmas',cursive;line-height:1.05;margin:0;color:var(--red);text-shadow:0 2px 0 #f2c14e;text-wrap:balance}
+h1,h2{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;line-height:1.05;margin:0;color:var(--red);text-shadow:0 2px 0 #f2c14e;text-wrap:balance}
 h1{font-size:clamp(36px,7vw,64px)}h2{font-size:clamp(26px,4.5vw,40px)}
 .bar{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}.bar .sp{flex:1}.bar>*{flex:none}.bar h2{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pill{font-weight:800;background:#2a1a100d;border:1px solid #c8102e33;color:var(--ink);border-radius:99px;padding:6px 14px;white-space:nowrap}
-button,.btn{font:800 16px Nunito,sans-serif;min-height:44px;padding:10px 18px;border-radius:14px;border:0;background:var(--red);color:var(--cream);box-shadow:0 3px 0 var(--red2);cursor:pointer}
+.pill{font-weight:800;background:#2a1a100d;border:1px solid #0d6b3a33;color:var(--ink);border-radius:99px;padding:6px 14px;white-space:nowrap}
+button,.btn{font:800 16px Barlow,sans-serif;min-height:44px;padding:10px 18px;border-radius:14px;border:0;background:var(--red);color:var(--cream);box-shadow:0 3px 0 var(--red2);cursor:pointer}
 button.alt{background:#2a1a100d;color:var(--ink);box-shadow:none;border:1px solid #2a1a1033}
 button.gold{background:var(--gold);color:var(--ink);box-shadow:0 3px 0 #a87b1a}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -50,7 +50,7 @@ button:active{transform:translateY(2px);box-shadow:none}
 .menu button small{display:block;font-size:14px;font-weight:700;margin-top:2px;opacity:.85}
 .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;width:min(720px,100%)}
 .menu button{font-size:19px;min-height:64px}
-.warn{background:#c8102e33;border:1px solid #c8102e88;border-radius:12px;padding:10px 14px;font-size:14px;max-width:620px}
+.warn{background:#0d6b3a33;border:1px solid #0d6b3a88;border-radius:12px;padding:10px 14px;font-size:14px;max-width:620px}
 /* warmup */
 .stage{flex:1;position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(#0000 90%,#e3f1de 90%),#fbfdf9}
 .stage::before,.stage::after{display:none}
@@ -66,24 +66,24 @@ button:active{transform:translateY(2px);box-shadow:none}
 .ovl[hidden]{display:none}
 .res{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:640px}
 .res h1{color:var(--red);text-shadow:0 3px 0 #f2c14e88}
-.res strong{font:900 clamp(26px,5vw,48px)/1.1 Nunito,sans-serif}.res .rb{color:var(--red);font-weight:900}.res{max-height:calc(var(--app-h,100dvh) - 24px);overflow:auto}
+.res strong{font:900 clamp(26px,5vw,48px)/1.1 Barlow,sans-serif}.res .rb{color:var(--red);font-weight:900}.res{max-height:calc(var(--app-h,100dvh) - 24px);overflow:auto}
 .res p{margin:0;font-weight:700;font-size:clamp(17px,2.4vw,22px)}
 .stars{width:min(260px,60vw);height:auto}.stars use{fill:#e7dcc6}.stars use.on{fill:var(--gold);stroke:#a87b1a;stroke-width:3}
 .ovl button.dark{background:#2a1a100d;color:var(--ink);border-color:#2a1a1033}
 .lvc{text-align:center;width:min(760px,94vw);max-height:calc(var(--app-h,100dvh) - 24px);overflow:auto}.lvc h2{color:var(--red);text-shadow:none;margin-bottom:12px}
 .lvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:12px}
-.lvs button{display:flex;flex-direction:column;gap:2px;align-items:center;min-height:96px;font-size:22px}.lvs button small{display:block;font:700 14px/1.3 Nunito,sans-serif;color:inherit;opacity:.9}
+.lvs button{display:flex;flex-direction:column;gap:2px;align-items:center;min-height:96px;font-size:22px}.lvs button small{display:block;font:700 14px/1.3 Barlow,sans-serif;color:inherit;opacity:.9}
 .lvs button.sel{outline:3px solid var(--gold);outline-offset:2px}
 .who.gone{pointer-events:none}.who.fade svg,.who.fade .plank{opacity:0}.who .plank{transition:opacity var(--fade,.35s) ease-in-out}
 @media (max-height:520px){.lvs button{min-height:72px;font-size:19px}}
 .pls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
 .pls button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 6px;background:#2a1a100a;color:var(--ink);box-shadow:none;border:2px solid #2a1a101f;font-size:19px}
 .pls button.sel{border-color:var(--gold);background:#f2c14e22}
-.pimg{width:min(120px,24vw,26vh);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:900 44px Nunito,sans-serif;color:#fff;overflow:hidden;box-shadow:0 4px 12px #0002}
+.pimg{width:min(120px,24vw,26vh);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:900 44px Barlow,sans-serif;color:#fff;overflow:hidden;box-shadow:0 4px 12px #0002}
 .pimg img,#cimg img{width:100%;height:100%;object-fit:cover}
 #celeb{position:fixed;top:0;left:0;right:0;height:var(--app-h,100dvh);z-index:26;display:grid;place-items:center;background:repeating-linear-gradient(90deg,#3d9a4b 0 8%,#47a755 8% 16%);padding:16px}
 #celeb[hidden]{display:none}.cbox{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
-#cimg{width:min(50vh,64vw);aspect-ratio:1;border-radius:24px;overflow:hidden;border:6px solid #fff;box-shadow:0 14px 40px #0005;display:grid;place-items:center;font:900 120px Nunito,sans-serif;color:#fff}
+#cimg{width:min(50vh,64vw);aspect-ratio:1;border-radius:24px;overflow:hidden;border:6px solid #fff;box-shadow:0 14px 40px #0005;display:grid;place-items:center;font:900 120px Barlow,sans-serif;color:#fff}
 #cname{color:#fff;font-size:clamp(36px,9vh,80px);text-shadow:0 4px 0 #1f6b2c;animation:pop .6s cubic-bezier(.3,1.6,.6,1) both}
 #bigcard{position:fixed;left:50%;top:50%;z-index:45;width:min(26vh,170px);aspect-ratio:3/4;border-radius:14px;pointer-events:none;box-shadow:0 16px 40px #0005;animation:cardpop 1.7s ease both}
 #bigcard[hidden]{display:none}#bigcard.y{background:#ffd400}#bigcard.r{background:#e0102a}
@@ -95,13 +95,13 @@ button:active{transform:translateY(2px);box-shadow:none}
 @media (max-height:520px){.pls button{font-size:16px;padding:8px 4px}.pimg{font-size:32px}}
 .ol{max-height:86vh;overflow:auto;width:min(560px,92vw)}.ol h2{color:var(--red);text-shadow:none}
 .ol ol{padding-left:0;list-style:none;margin:10px 0 16px}.ol li{padding:8px 0;border-bottom:1px solid #2a1a101a;font-weight:700}.ol li b{color:var(--red);display:inline-block;min-width:4.2em}
-button.pill{min-height:0;box-shadow:none;color:var(--ink);font:800 16px Nunito,sans-serif}
+button.pill{min-height:0;box-shadow:none;color:var(--ink);font:800 16px Barlow,sans-serif}
 /* advent */
 #grid{flex:1;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;overflow:hidden}
 .tg{container-type:size;display:grid;place-items:center;cursor:pointer;width:var(--s,120px);height:var(--s,120px);transition:width .5s,height .5s}
 .finale{text-align:center;align-self:center}.finale h2{font-size:clamp(34px,6vw,60px)}
-.face{--d:min(92cqw,92cqh);width:var(--d);height:var(--d);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle closest-side,#fff4e0 0 38%,#c8102e 39% 47%,#fff4e0 48% 59%,#c8102e 60% 67%,#fff4e0 68% 80%,#f2c14e 81% 100%);box-shadow:0 calc(var(--d)*.03) 0 #8e0b20,0 calc(var(--d)*.05) calc(var(--d)*.06) #0003;transition:transform .3s}
-.face b{font:900 calc(var(--d)*.27)/1 Nunito,sans-serif;color:var(--ink)}
+.face{--d:min(92cqw,92cqh);width:var(--d);height:var(--d);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle closest-side,#fff4e0 0 38%,#0d6b3a 39% 47%,#fff4e0 48% 59%,#0d6b3a 60% 67%,#fff4e0 68% 80%,#f2c14e 81% 100%);box-shadow:0 calc(var(--d)*.03) 0 #084a28,0 calc(var(--d)*.05) calc(var(--d)*.06) #0003;transition:transform .3s}
+.face b{font:900 calc(var(--d)*.27)/1 Barlow,sans-serif;color:var(--ink)}
 .tg.open .face{background:radial-gradient(circle closest-side,#2f6b45 0 84%,#f2c14e 85% 100%)}
 .tg.open b{font-size:calc(var(--d)*.15);color:var(--gold)}
 .face i{font-style:normal;font-weight:800;font-size:calc(var(--d)*.105);line-height:1.1;color:var(--cream);padding:0 14%;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -112,8 +112,8 @@ button.pill{min-height:0;box-shadow:none;color:var(--ink);font:800 16px Nunito,s
 .rbox{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;max-width:900px}
 .rbox svg{width:clamp(110px,20vmin,190px);height:auto}
 .card{background:#fff;border:3px solid var(--red);color:var(--ink);border-radius:22px;padding:clamp(16px,3vw,32px) clamp(20px,5vw,56px);box-shadow:0 8px 0 var(--gold),0 20px 50px #000a}
-.card small{display:block;font:700 clamp(22px,4vw,36px) 'Mountains of Christmas',cursive;color:var(--red)}
-.card strong{display:block;font:900 clamp(30px,7vw,72px)/1.05 Nunito,sans-serif;text-wrap:balance}
+.card small{display:block;font:700 clamp(22px,4vw,36px) 'Bebas Neue',Impact,'Arial Narrow',sans-serif;color:var(--red)}
+.card strong{display:block;font:900 clamp(30px,7vw,72px)/1.05 Barlow,sans-serif;text-wrap:balance}
 .rbox p{opacity:.7;margin:6px 0 0}
 #reveal.go .lid{animation:lid .8s cubic-bezier(.3,1.6,.6,1) both}
 #reveal.go .card{animation:rise .6s .45s both}
@@ -143,7 +143,7 @@ label.chk input{width:22px;height:22px;accent-color:var(--red)}
 .gifts .hd{flex:none;width:44px;height:44px;display:grid;place-items:center;touch-action:none;cursor:grab;color:#2a1a1080;border-radius:10px}.gifts .hd:active{background:#2a1a1012}
 .gifts .gr{border-radius:12px;background:#fffaf2}.gifts .gr.drag{position:relative;z-index:5;background:#fff;box-shadow:0 10px 26px #0004}
 .gifts .gr .no{width:2.2em;text-align:right;color:var(--red)}
-input[type=text],textarea,select{font:16px Nunito,sans-serif;width:100%;padding:10px 12px;border-radius:10px;border:1px solid #2a1a1040;background:#fff;color:var(--ink)}
+input[type=text],textarea,select{font:16px Barlow,sans-serif;width:100%;padding:10px 12px;border-radius:10px;border:1px solid #2a1a1040;background:#fff;color:var(--ink)}
 .gifts input.done{background:#e9f3ea}
 textarea{min-height:120px;user-select:text;-webkit-user-select:text}
 input[type=text]{user-select:text;-webkit-user-select:text}
@@ -168,6 +168,28 @@ ol.help{margin:6px 0;padding-left:22px;font-size:15px}ol.help li{margin:4px 0}
   .rbox{gap:4px}.rbox svg{width:72px}.card strong{font-size:clamp(28px,10vh,48px)}.card small{font-size:22px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:600px){.sl{grid-template-columns:7em minmax(0,1fr) 3.5em}}
+
+/* sporty overrides */
+body{background:#f6f8f5;letter-spacing:.005em}
+h1,h2{text-shadow:none;letter-spacing:.03em;font-weight:400;text-transform:uppercase}
+h2{color:#0d6b3a}
+button,.btn{border-radius:8px;font-weight:700;letter-spacing:.02em;box-shadow:0 3px 0 #084a28}
+button.gold{background:#ffcc00;color:#14181a;box-shadow:0 3px 0 #b38f00}
+button.alt{border-radius:8px}
+.pill{border-radius:6px;background:#14181a0d;border-color:#14181a22;font-weight:700}
+.card{border-radius:12px;border-color:#0d6b3a}
+.res h1{color:#0d6b3a;text-shadow:none;font-size:clamp(40px,8vh,60px)}
+#v-home h1{font-size:clamp(52px,11vw,110px);color:#fff;text-shadow:0 4px 18px #0007;letter-spacing:.04em;line-height:.95}
+#v-home .menu{border-radius:12px;background:#ffffffee}
+#v-home.custombg .pitch{display:none}
+#v-home.custombg{background-size:cover!important;background-position:center!important}
+.menu button small{font-weight:600;letter-spacing:0}
+#cname{font-size:clamp(48px,12vh,110px);text-shadow:0 4px 18px #0007;letter-spacing:.05em}
+#cimg{border-radius:12px}
+#toast{background:#14181a;border-radius:8px}
+.lvc h2{color:#0d6b3a}
+#v-settings h2{color:#0d6b3a}
+.who .ok{background:#ffcc00;color:#14181a;font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.05em}
 </style>
 </head>
 <body>
@@ -219,6 +241,11 @@ ol.help{margin:6px 0;padding-left:22px;font-size:15px}ol.help li{margin:4px 0}
     <p style="margin-top:14px"><b>Teljes lista beillesztése</b> – soronként egy ajándék, a sorszám elhagyható:</p>
     <textarea id="paste" placeholder="1. 👵🥇&#10;2. 🍐🌾"></textarea>
     <div class="row"><button id="doPaste">Lista betöltése</button><button class="alt" id="copyList">Lista másolása</button></div>
+  </section>
+  <section>
+    <h3>Kezdőlap háttere</h3>
+    <p>Tölts fel egy saját képet a kezdőlap hátterének. A felirat olvashatósága miatt a kép kicsit sötétítve jelenik meg.</p>
+    <div class="row"><label class="btn upl">Háttérkép feltöltése<input type="file" accept="image/*" id="bgfile" hidden></label><button class="alt" id="bgdel">Eredeti háttér</button><span id="bgstat"></span></div>
   </section>
   <section>
     <h3>Játékosok</h3>
@@ -750,6 +777,14 @@ gbox.addEventListener('pointerup',dragEnd);gbox.addEventListener('pointercancel'
 $('#gifts').addEventListener('change',e=>{const f=e.target.dataset.f;if(f!=null){S.fixed[+f]=e.target.checked;save()}});
 ['daily','tap','shuffle','sound','draw','music'].forEach(k=>$('#o-'+k).addEventListener('change',e=>{S.opt[k]=e.target.checked;save();if(k==='music')musRestart()}));
 $('#o-song').addEventListener('change',e=>{S.opt.song=e.target.value;save();musRestart()});
+let bgUrl=null;
+async function applyBg(){const b=await idbGet('bg'),h=$('#v-home');if(bgUrl){URL.revokeObjectURL(bgUrl);bgUrl=null}
+  if(b){bgUrl=URL.createObjectURL(b);h.style.backgroundImage=`linear-gradient(#0008,#0004 45%,#0008),url("${bgUrl}")`;h.classList.add('custombg')}else{h.style.backgroundImage='';h.classList.remove('custombg')}
+  const st=$('#bgstat');if(st)st.textContent=b?'Saját háttér beállítva.':''}
+applyBg();
+$('#bgfile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;if(!/^image\//.test(f.type)){toast('Ez nem képfájl.');return}
+  try{await idbSet('bg',f);await applyBg();toast('Háttérkép elmentve.')}catch(err){toast('Nem sikerült elmenteni (lehet, hogy túl nagy).')}});
+$('#bgdel').addEventListener('click',async()=>{await idbDel('bg');await applyBg();toast('Eredeti háttér visszaállítva.')});
 $('#plset').addEventListener('input',e=>{const k=e.target.dataset.pn;if(!k)return;S.opt.pn[k]=e.target.value;save()});
 $('#plset').addEventListener('change',async e=>{const key=e.target.dataset.up;if(!key)return;const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const[kind,k]=key.split(':');
   if(kind==='img'&&!/^image\//.test(f.type)){toast('Ez nem képfájl.');return}
