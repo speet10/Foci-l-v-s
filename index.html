@@ -7,10 +7,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Focilövölde">
-<meta name="theme-color" content="#f6f8f5">
+<meta name="theme-color" content="#071338">
 <title>Focis célvadászat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Barlow:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: meleg, játékos karácsonyi este gyerekeknek, kivetítve a falra
    IDEA: régi fa adventi naptár + vásári céllövölde
@@ -24,7 +24,7 @@ body{background:var(--paper);color:var(--ink);font:16px/1.45 Barlow,system-ui,sa
 body::before{display:none;content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#fff 1.5px,transparent 2px);background-size:90px 90px,150px 150px;background-position:10px 20px,60px 80px}
 .view{position:fixed;top:0;left:0;right:0;height:var(--app-h,100dvh);display:none;flex-direction:column;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
 .view.on{display:flex}
-h1,h2{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;line-height:1.05;margin:0;color:var(--red);text-shadow:0 2px 0 #f2c14e;text-wrap:balance}
+h1,h2{font-family:Montserrat,'Arial Black',sans-serif;line-height:1.05;margin:0;color:var(--red);text-shadow:0 2px 0 #f2c14e;text-wrap:balance}
 h1{font-size:clamp(36px,7vw,64px)}h2{font-size:clamp(26px,4.5vw,40px)}
 .bar{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}.bar .sp{flex:1}.bar>*{flex:none}.bar h2{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pill{font-weight:800;background:#2a1a100d;border:1px solid #0d6b3a33;color:var(--ink);border-radius:99px;padding:6px 14px;white-space:nowrap}
@@ -114,7 +114,7 @@ button.pill{min-height:0;box-shadow:none;color:var(--ink);font:800 16px Barlow,s
 .rbox{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;max-width:900px}
 .rbox svg{width:clamp(110px,20vmin,190px);height:auto}
 .card{background:#fff;border:3px solid var(--red);color:var(--ink);border-radius:22px;padding:clamp(16px,3vw,32px) clamp(20px,5vw,56px);box-shadow:0 8px 0 var(--gold),0 20px 50px #000a}
-.card small{display:block;font:700 clamp(22px,4vw,36px) 'Bebas Neue',Impact,'Arial Narrow',sans-serif;color:var(--red)}
+.card small{display:block;font:700 clamp(22px,4vw,36px) Montserrat,'Arial Black',sans-serif;color:var(--red)}
 .card strong{display:block;font:900 clamp(30px,7vw,72px)/1.05 Barlow,sans-serif;text-wrap:balance}
 .rbox p{opacity:.7;margin:6px 0 0}
 #reveal.go .lid{animation:lid .8s cubic-bezier(.3,1.6,.6,1) both}
@@ -192,7 +192,85 @@ button.alt{border-radius:8px}
 #toast{background:#14181a;border-radius:8px}
 .lvc h2{color:#0d6b3a}
 #v-settings h2{color:#0d6b3a}
-.who .ok{background:#ffcc00;color:#14181a;font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.05em}
+.who .ok{background:#ffcc00;color:#14181a;font-family:Montserrat,sans-serif;font-weight:400;letter-spacing:.05em}
+
+/* ===== Champions night theme (UI only; the play field stays light & blue-free for the camera) ===== */
+:root{--navy:#071338;--navy2:#0b1f5c;--royal:#1b46c9;--silver:#c9d3e6;--ink:#0b1430}
+body{background:#eef1f7;color:var(--ink)}
+h1,h2{font-family:Montserrat,'Arial Black',sans-serif;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+h2{color:var(--navy2);font-size:clamp(20px,3.6vw,30px)}
+button,.btn{border-radius:999px;font-family:Montserrat,sans-serif;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(180deg,#2453d8,#0b2a8a);color:#fff;box-shadow:0 4px 14px #0b2a8a55}
+button.gold{background:linear-gradient(180deg,#ffffff,#dfe6f3);color:var(--navy);box-shadow:0 4px 14px #0003}
+button.alt{background:#ffffff14;color:#fff;border:1px solid #ffffff55;box-shadow:none}
+#v-settings button.alt,#v-warm button.alt,.upl{background:#0b1f5c0d!important;color:var(--navy2)!important;border:1px solid #0b1f5c33!important;box-shadow:none}
+.menu button small{text-transform:none;letter-spacing:0;font-family:Barlow,sans-serif;font-weight:600;opacity:.8}
+/* home */
+#v-home{background:radial-gradient(90% 70% at 50% 20%,#1d3c9e 0,#0b1f5c 45%,#050d29 100%)}
+#v-home .pitch{background:radial-gradient(#ffffffd9 1px,transparent 1.6px) 0 0/120px 120px,radial-gradient(#ffffff80 1px,transparent 1.5px) 60px 40px/90px 90px}
+#v-home .pitch .lines{opacity:.18}
+#v-home h1{color:#fff;font-size:clamp(34px,7.5vw,74px);letter-spacing:.1em;text-shadow:0 0 30px #5d8bff88;line-height:1.05}
+#v-home .menu{background:#ffffff10;border:1px solid #ffffff2e;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:20px}
+#v-home .menu button.alt{color:#fff}
+#v-home.custombg .pitch{display:none}
+.corner{background:#ffffff14!important;color:#fff!important;border:1px solid #ffffff44!important}
+/* overlays & cards */
+.ovl{background:radial-gradient(90% 80% at 50% 10%,#1d3c9ee6,#071338f2)}
+.card{background:linear-gradient(180deg,#0f2a7a,#071338);color:#fff;border:1px solid #9fb4ff55;box-shadow:0 20px 60px #0008,inset 0 1px 0 #ffffff22;border-radius:18px}
+.card h2,.lvc h2,.res h1{color:#fff}
+.res h1{font-size:clamp(30px,7vh,48px)}.res .rb{color:#9fc2ff}
+.stars use{fill:#ffffff22}.stars use.on{fill:#fff;stroke:#c9d3e6}
+.lvs button,.pls button{background-color:#ffffff12;color:#fff;border:1px solid #ffffff33}
+.lvs button.sel,.pls button.sel{border-color:#fff;box-shadow:0 0 0 3px #7fa6ff}
+.ovl button.dark{background:#ffffff14;color:#fff;border-color:#ffffff44}
+.pls .pn{background:#071338cc;color:#fff}
+.pimg{color:var(--navy2)!important;background:#fff}
+.ol li b{color:#9fc2ff}
+#celeb{background:radial-gradient(90% 70% at 50% 20%,#2550c8 0,#0b1f5c 50%,#050d29 100%)}
+#cname{font-family:Montserrat,sans-serif;font-weight:900;letter-spacing:.08em;text-shadow:0 0 30px #5d8bffaa}
+#cimg{border-color:#fff;box-shadow:0 0 0 6px #ffffff22,0 20px 60px #0009}
+#toast{background:var(--navy);color:#fff;border:1px solid #ffffff33;border-radius:999px}
+/* game view: light header + light field (no blue near the targets) */
+#v-warm{background:#f4f5f7}
+#v-warm h2{color:#14181f}
+.pill{background:#14181f0d;border-color:#14181f22;color:#14181f;border-radius:999px;font-family:Barlow,sans-serif}
+.stage{background:linear-gradient(#0000 90%,#eceee9 90%),#fbfbfa!important;border-radius:16px}
+.spark{border-color:#ff8a1a!important}
+.who .ok{background:#ffcc00;color:#14181a;font-family:Montserrat,sans-serif;font-weight:800}
+/* settings */
+#v-settings{background:#eef1f7}#v-settings h2,#v-settings h3{color:var(--navy2)}
+
+.lvs button,.pls button,.lvs button.gold,.lvs button.alt{border-radius:16px;background:#ffffff12;color:#fff;border:1px solid #ffffff33;box-shadow:none;text-transform:uppercase}
+.lvs button small,.lvs button.gold small{text-transform:none;letter-spacing:0;font-family:Barlow,sans-serif;color:#dfe7ff}
+.pls button{background-size:cover;background-position:center}
+.bar h2{font-size:clamp(18px,2.6vw,24px);letter-spacing:.05em}
+.res strong{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:.02em}
+
+/* ===== night-stadium neon ===== */
+:root{--cyan:#3ee0ff;--violet:#a45cff;--neon:linear-gradient(90deg,#3ee0ff,#5b8cff 55%,#c25cff)}
+#v-home{background:radial-gradient(70% 55% at 50% 100%,#1a5bd6aa 0,#0b1f5c00 70%),radial-gradient(80% 60% at 20% 0%,#3a1d7a88 0,transparent 60%),linear-gradient(#050b24,#081a52 55%,#04081c)}
+#v-home .pitch{background:none}#v-home .pitch::before{content:'';position:absolute;inset:0;background:radial-gradient(#ffffffcc 1px,transparent 1.5px) 0 0/140px 110px,radial-gradient(#bfe9ff99 1px,transparent 1.4px) 70px 30px/100px 90px,radial-gradient(#ffffff66 .8px,transparent 1.2px) 30px 60px/60px 70px;-webkit-mask-image:linear-gradient(#000 50%,transparent 80%);mask-image:linear-gradient(#000 50%,transparent 80%)}
+.arena{height:72%!important}
+.beams{position:absolute;inset:0;background:repeating-conic-gradient(from 228deg at 50% 108%,#7fe7ff2e 0 1.6deg,transparent 1.6deg 8deg);-webkit-mask-image:linear-gradient(transparent 5%,#000 70%);mask-image:linear-gradient(transparent 5%,#000 70%);animation:beams 9s ease-in-out infinite alternate}
+@keyframes beams{to{transform:rotate(1.5deg) scale(1.02)}}
+.arena{position:absolute;left:0;right:0;bottom:0;width:100%;height:62%}
+#v-home .pitch .lines{display:none}
+#v-home h1{background:linear-gradient(180deg,#ffffff 30%,#bfe9ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 18px #3ee0ff88)}
+#v-home .menu{background:#0a1a4f66;border:1px solid transparent;background-clip:padding-box;box-shadow:0 0 0 1px #3ee0ff55,0 0 30px #3ee0ff22,0 20px 50px #0008}
+button,.btn{background:linear-gradient(90deg,#1fb8ff,#5b6cff 55%,#9b4dff);box-shadow:0 0 18px #3ee0ff44,0 4px 14px #0006}
+button.gold{background:linear-gradient(180deg,#fff,#dde7ff);color:#0b1430;box-shadow:0 0 22px #bfe9ff88}
+button.alt{background:#ffffff0f;border:1px solid #7fe7ff55;color:#fff}
+.hball{right:5%;bottom:6%;z-index:1}
+/* overlays */
+.ovl{background:radial-gradient(70% 60% at 50% 110%,#1a5bd6aa,transparent 70%),radial-gradient(60% 50% at 10% 0%,#3a1d7a99,transparent 60%),linear-gradient(#050b24f0,#081a52f2)}
+.card{background:linear-gradient(180deg,#0e2370f2,#060f33f2);border:1px solid #3ee0ff55;box-shadow:0 0 0 1px #a45cff33,0 0 40px #3ee0ff22,0 24px 60px #000a}
+.card h2,.res h1,.lvc h2{background:linear-gradient(180deg,#fff 40%,#bfe9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lvs button,.pls button,.lvs button.gold,.lvs button.alt{background-color:#ffffff0d;border:1px solid #7fe7ff3d}
+.lvs button.sel,.pls button.sel{box-shadow:0 0 0 2px #3ee0ff,0 0 22px #3ee0ff66;outline:none}
+.stars use.on{fill:#fff;stroke:#7fe7ff;filter:drop-shadow(0 0 6px #3ee0ff)}
+#celeb{background:radial-gradient(60% 50% at 50% 55%,#3ee0ff33,transparent 70%),repeating-conic-gradient(from 0deg at 50% 45%,#7fe7ff22 0 2deg,transparent 2deg 10deg),linear-gradient(#050b24,#0b2270 60%,#04081c)}
+#cimg{box-shadow:0 0 0 4px #ffffff,0 0 40px #3ee0ffaa,0 0 90px #a45cff66;border:0}
+#cname{background:linear-gradient(180deg,#fff 35%,#bfe9ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 20px #3ee0ffaa)}
+#toast{box-shadow:0 0 0 1px #3ee0ff55,0 10px 30px #0008}
 </style>
 </head>
 <body>
@@ -200,8 +278,19 @@ button.alt{border-radius:8px}
 
 <div class="view on" id="v-home">
   <div class="pitch" aria-hidden="true">
-    <svg class="lines" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-width="5" opacity=".8"><rect x="30" y="30" width="940" height="540"/><line x1="500" y1="30" x2="500" y2="570"/><circle cx="500" cy="300" r="85"/><rect x="30" y="165" width="130" height="270"/><rect x="840" y="165" width="130" height="270"/><rect x="30" y="240" width="45" height="120"/><rect x="925" y="240" width="45" height="120"/><path d="M160 250a60 60 0 0 1 0 100M840 250a60 60 0 0 0 0 100"/></g><circle cx="500" cy="300" r="7" fill="#fff"/></svg>
-    <div class="hball"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#8a8178" stroke-width="3"/><polygon points="50,33 66,45 60,64 40,64 34,45" fill="#857b71"/><path d="M50 33V14M66 45l18-6M60 64l11 16M40 64l-11 16M34 45l-18-6" stroke="#8a8178" stroke-width="3"/><path d="M38 8l12 6 12-6a46 46 0 0 0-24 0z" fill="#857b71"/><path d="M84 39l11 3a46 46 0 0 1-3 25l-9-4z" fill="#857b71"/><path d="M16 39l-11 3a46 46 0 0 0 3 25l9-4z" fill="#857b71"/><path d="M71 80l-8 10a46 46 0 0 0 20-13z" fill="#857b71"/><path d="M29 80l8 10a46 46 0 0 1-20-13z" fill="#857b71"/><ellipse cx="35" cy="26" rx="11" ry="6" fill="#fff" opacity=".8"/></svg></div>
+    <div class="beams"></div>
+    <svg class="arena" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMax slice"><defs>
+      <linearGradient id="neon" x1="0" x2="1"><stop offset="0" stop-color="#3ee0ff"/><stop offset=".55" stop-color="#5b8cff"/><stop offset="1" stop-color="#c25cff"/></linearGradient>
+      <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <radialGradient id="field" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2f9a5a" stop-opacity=".55"/><stop offset="1" stop-color="#0b3a2a" stop-opacity="0"/></radialGradient></defs>
+      <ellipse cx="500" cy="585" rx="300" ry="62" fill="url(#field)"/>
+      <ellipse cx="500" cy="585" rx="440" ry="96" fill="none" stroke="url(#neon)" stroke-width="6" filter="url(#glow)" opacity=".95"/>
+      <ellipse cx="500" cy="585" rx="360" ry="74" fill="none" stroke="url(#neon)" stroke-width="3" filter="url(#glow)" opacity=".7"/>
+      <g fill="#bff4ff" filter="url(#glow)"><circle cx="931.5455376138818" cy="566.2713447020628" r="3"/><circle cx="906.5070501566106" cy="548.262419912121" r="3"/><circle cx="865.8467510391533" cy="531.6652973449518" r="3"/><circle cx="811.1271901228596" cy="517.1177940390185" r="3"/><circle cx="744.4512059056915" cy="505.1789614466481" r="3"/><circle cx="668.3811147541103" cy="496.307601436415" r="3"/><circle cx="585.840242687887" cy="490.8446348243202" r="3"/><circle cx="500.00058378975456" cy="489.00000000008447" r="3"/><circle cx="414.16090245694704" cy="490.8445851261516" r="3"/><circle cx="331.6199639488489" cy="496.30750394994743" r="3"/><circle cx="255.54976490151293" cy="505.1788199182255" r="3"/><circle cx="188.87363548107663" cy="517.1176139074896" r="3"/><circle cx="134.15389763407165" cy="531.6650855326585" r="3"/><circle cx="93.49339665779695" cy="548.2621845588774" r="3"/><circle cx="68.45469017091" cy="566.2710948523468" r="3"/></g>
+      <path d="M40 600Q500 120 960 600" fill="none" stroke="url(#neon)" stroke-width="5" filter="url(#glow)" opacity=".55"/>
+    </svg>
+    <svg class="lines" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice"></svg>
+    <div class="hball"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="bfill" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f1f2f4"/><stop offset="1" stop-color="#c9ccd2"/></radialGradient><radialGradient id="bshade" cx="40%" cy="35%" r="70%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient><clipPath id="bclip"><circle cx="50" cy="50" r="46"/></clipPath></defs><circle cx="50" cy="50" r="46" fill="url(#bfill)"/><g clip-path="url(#bclip)"><g fill="#3d4148" stroke="#2f3238" stroke-width=".8" stroke-linejoin="round"><polygon points="50.0,37.5 61.9,46.1 57.3,60.1 42.7,60.1 38.1,46.1"/><polygon points="67.2,26.4 60.3,14.7 69.3,10.5 81.6,19.5 80.3,29.3"/><polygon points="77.8,59.0 86.7,48.9 93.6,56.1 88.8,70.7 79.1,72.4"/><polygon points="50.0,79.2 62.4,84.6 57.6,93.3 42.4,93.3 37.6,84.6"/><polygon points="22.2,59.0 20.9,72.4 11.2,70.7 6.4,56.1 13.3,48.9"/><polygon points="32.8,26.4 19.7,29.3 18.4,19.5 30.7,10.5 39.7,14.7"/></g><path d="M50.0 37.5L50.0 26.0M50.0 26.0L60.3 14.7M50.0 26.0L39.7 14.7M61.9 46.1L72.8 42.6M72.8 42.6L80.3 29.3M72.8 42.6L86.7 48.9M57.3 60.1L64.1 69.4M64.1 69.4L62.4 84.6M64.1 69.4L79.1 72.4M42.7 60.1L35.9 69.4M35.9 69.4L37.6 84.6M35.9 69.4L20.9 72.4M38.1 46.1L27.2 42.6M27.2 42.6L13.3 48.9M27.2 42.6L19.7 29.3M69.3 10.5L70.2 8.7M81.6 19.5L83.1 18.0M93.6 56.1L95.6 56.4M88.8 70.7L90.6 71.6M57.6 93.3L58.0 95.3M42.4 93.3L42.0 95.3M11.2 70.7L9.4 71.6M6.4 56.1L4.4 56.4M18.4 19.5L16.9 18.0M30.7 10.5L29.8 8.7" stroke="#9ba1aa" stroke-width="1.3" fill="none" stroke-linecap="round"/><circle cx="50" cy="50" r="46" fill="url(#bshade)"/></g><ellipse cx="44" cy="14" rx="9" ry="4" fill="#fff" opacity=".6" transform="rotate(-12 44 14)"/><circle cx="50" cy="50" r="45.5" fill="none" stroke="#8d939c" stroke-width="1.5"/></svg></div>
   </div>
   <h1 data-t="home">Focis célvadászat</h1>
   <div class="menu">
@@ -216,7 +305,7 @@ button.alt{border-radius:8px}
   <div class="bar"><h2 data-t="title">Focilövölde</h2><span class="sp"></span><span class="pill camdot">Kamera</span><span class="pill" id="wround"></span><span class="pill" id="wcount"></span><button class="alt" id="wreset">Újrakezdés</button></div>
   <div class="stage" id="stage"></div>
 </div>
-<template id="tpl-ball"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#8a8178" stroke-width="3"/><polygon points="50,33 66,45 60,64 40,64 34,45" fill="#857b71"/><path d="M50 33V14M66 45l18-6M60 64l11 16M40 64l-11 16M34 45l-18-6" stroke="#8a8178" stroke-width="3"/><path d="M38 8l12 6 12-6a46 46 0 0 0-24 0z" fill="#857b71"/><path d="M84 39l11 3a46 46 0 0 1-3 25l-9-4z" fill="#857b71"/><path d="M16 39l-11 3a46 46 0 0 0 3 25l9-4z" fill="#857b71"/><path d="M71 80l-8 10a46 46 0 0 0 20-13z" fill="#857b71"/><path d="M29 80l8 10a46 46 0 0 1-20-13z" fill="#857b71"/><ellipse cx="35" cy="26" rx="11" ry="6" fill="#fff" opacity=".8"/></svg></template>
+<template id="tpl-ball"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="hfill" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f1f2f4"/><stop offset="1" stop-color="#c9ccd2"/></radialGradient><radialGradient id="hshade" cx="40%" cy="35%" r="70%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient><clipPath id="hclip"><circle cx="50" cy="50" r="46"/></clipPath></defs><circle cx="50" cy="50" r="46" fill="url(#hfill)"/><g clip-path="url(#hclip)"><g fill="#3d4148" stroke="#2f3238" stroke-width=".8" stroke-linejoin="round"><polygon points="50.0,37.5 61.9,46.1 57.3,60.1 42.7,60.1 38.1,46.1"/><polygon points="67.2,26.4 60.3,14.7 69.3,10.5 81.6,19.5 80.3,29.3"/><polygon points="77.8,59.0 86.7,48.9 93.6,56.1 88.8,70.7 79.1,72.4"/><polygon points="50.0,79.2 62.4,84.6 57.6,93.3 42.4,93.3 37.6,84.6"/><polygon points="22.2,59.0 20.9,72.4 11.2,70.7 6.4,56.1 13.3,48.9"/><polygon points="32.8,26.4 19.7,29.3 18.4,19.5 30.7,10.5 39.7,14.7"/></g><path d="M50.0 37.5L50.0 26.0M50.0 26.0L60.3 14.7M50.0 26.0L39.7 14.7M61.9 46.1L72.8 42.6M72.8 42.6L80.3 29.3M72.8 42.6L86.7 48.9M57.3 60.1L64.1 69.4M64.1 69.4L62.4 84.6M64.1 69.4L79.1 72.4M42.7 60.1L35.9 69.4M35.9 69.4L37.6 84.6M35.9 69.4L20.9 72.4M38.1 46.1L27.2 42.6M27.2 42.6L13.3 48.9M27.2 42.6L19.7 29.3M69.3 10.5L70.2 8.7M81.6 19.5L83.1 18.0M93.6 56.1L95.6 56.4M88.8 70.7L90.6 71.6M57.6 93.3L58.0 95.3M42.4 93.3L42.0 95.3M11.2 70.7L9.4 71.6M6.4 56.1L4.4 56.4M18.4 19.5L16.9 18.0M30.7 10.5L29.8 8.7" stroke="#9ba1aa" stroke-width="1.3" fill="none" stroke-linecap="round"/><circle cx="50" cy="50" r="46" fill="url(#hshade)"/></g><ellipse cx="44" cy="14" rx="9" ry="4" fill="#fff" opacity=".6" transform="rotate(-12 44 14)"/><circle cx="50" cy="50" r="45.5" fill="none" stroke="#8d939c" stroke-width="1.5"/></svg></template>
 <template id="tpl-ref"><svg viewBox="0 0 120 240" aria-hidden="true"><rect x="38" y="172" width="18" height="40" rx="5" fill="#f6c9a0"/><rect x="64" y="172" width="18" height="40" rx="5" fill="#f6c9a0"/><rect x="36" y="194" width="22" height="20" fill="#fff" stroke="#d9d2c8"/><rect x="62" y="194" width="22" height="20" fill="#fff" stroke="#d9d2c8"/><rect x="32" y="212" width="27" height="14" rx="5" fill="#b07a45"/><rect x="61" y="212" width="27" height="14" rx="5" fill="#b07a45"/><rect x="34" y="148" width="52" height="30" rx="6" fill="#958b81"/><path d="M34 100L14 58" stroke="#e8f04a" stroke-width="15" stroke-linecap="round"/><path d="M86 100l12 40" stroke="#e8f04a" stroke-width="15" stroke-linecap="round"/><rect x="30" y="90" width="60" height="64" rx="12" fill="#e8f04a"/><path d="M48 92l12 14 12-14" fill="none" stroke="#b9c22a" stroke-width="3"/><circle cx="13" cy="54" r="7" fill="#f6c9a0"/><rect x="2" y="18" width="20" height="28" rx="2" fill="#ffd400" stroke="#c9a400" stroke-width="2"/><circle cx="99" cy="146" r="7" fill="#f6c9a0"/><rect x="52" y="76" width="16" height="16" fill="#f6c9a0"/><circle cx="60" cy="58" r="22" fill="#f6c9a0"/><path d="M38 54q22-30 44 0q-4-12-22-12t-22 12z" fill="#7a4a22"/><circle cx="52" cy="58" r="2.8" fill="#2a1a10"/><circle cx="68" cy="58" r="2.8" fill="#2a1a10"/><path d="M60 74q-10 6-22 14" stroke="#9a9a9a" stroke-width="1.5" fill="none"/><rect x="55" y="68" width="11" height="7" rx="3" fill="#c9c9c9"/></svg></template>
 <template id="tpl-keeper"><svg viewBox="0 0 160 200" aria-hidden="true"><path d="M22 66l36 26" stroke="#f28c28" stroke-width="16" stroke-linecap="round"/><path d="M138 66l-36 26" stroke="#f28c28" stroke-width="16" stroke-linecap="round"/><circle cx="18" cy="62" r="12" fill="#9bd23c"/><circle cx="142" cy="62" r="12" fill="#9bd23c"/><rect x="55" y="80" width="50" height="62" rx="12" fill="#f28c28"/><rect x="74" y="92" width="12" height="34" rx="3" fill="#fff4e0"/><rect x="56" y="136" width="48" height="22" rx="6" fill="#958b81"/><rect x="60" y="156" width="15" height="30" rx="6" fill="#f6c9a0"/><rect x="85" y="156" width="15" height="30" rx="6" fill="#f6c9a0"/><rect x="55" y="182" width="23" height="12" rx="5" fill="#c28a4e"/><rect x="82" y="182" width="23" height="12" rx="5" fill="#c28a4e"/><circle cx="80" cy="58" r="20" fill="#f6c9a0"/><path d="M60 54q20-26 40 0q-6-10-20-10t-20 10z" fill="#7a4a22"/><circle cx="73" cy="58" r="2.5" fill="#2a1a10"/><circle cx="87" cy="58" r="2.5" fill="#2a1a10"/><path d="M73 67q7 5 14 0" stroke="#8e0b20" stroke-width="2" fill="none"/></svg></template>
 
@@ -466,7 +555,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeou
 function spark(x,y){const s=document.createElement('div');s.className='spark';s.style.left=x+'px';s.style.top=y+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),750)}
 const cv=$('#confetti'),cx=cv.getContext('2d');let parts=[],craf=0;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function confetti(){if(reduced)return;const r=devicePixelRatio||1,W=cv.width=innerWidth*r,H=cv.height=innerHeight*r,cols=['#f2c14e','#c8102e','#2f8f4e','#fff4e0','#e8743b'];
+function confetti(){if(reduced)return;const r=devicePixelRatio||1,W=cv.width=innerWidth*r,H=cv.height=innerHeight*r,cols=['#ffffff','#7fe7ff','#c9a0ff','#e9eef9','#ffd166'];
   for(let i=0;i<170;i++)parts.push({x:W/2+(Math.random()-.5)*W*.3,y:H*.5,vx:(Math.random()-.5)*W*.02,vy:-(Math.random()*.028+.008)*H,s:(5+Math.random()*7)*r,a:Math.random()*6,va:(Math.random()-.5)*.4,c:cols[i%5],life:200});
   if(!craf)craf=requestAnimationFrame(step)}
 function step(){const H=cv.height;cx.clearRect(0,0,cv.width,H);
@@ -551,7 +640,7 @@ function warmShot(id){if(W.phase==='done')return false;W.shots++;
 let celebEl=null,celebT=null,celebUrl=null;
 async function celebrate(){W.phase='done';$('#toast').hidden=true;const p=PL(),c=$('#celeb'),box=$('#cimg');$('#cname').textContent=`${T('goal')} ${pname(p.k)}!`;
   const img=await idbGet('img:'+p.k);if(celebUrl)URL.revokeObjectURL(celebUrl);celebUrl=null;
-  if(img){celebUrl=URL.createObjectURL(img);box.style.background='';box.innerHTML=`<img src="${celebUrl}" alt="">`}else{box.style.background='#fff';box.style.color='#0d6b3a';box.textContent=pname(p.k).slice(0,1)}
+  if(img){celebUrl=URL.createObjectURL(img);box.style.background='';box.innerHTML=`<img src="${celebUrl}" alt="">`}else{box.style.background='#fff';box.style.color='#0b1f5c';box.textContent=pname(p.k).slice(0,1)}
   await setBg(c,'cbg:'+p.k,'');
   c.hidden=false;confetti();relearn();const m=await idbGet('mus:'+p.k);
   if(m&&audio()){if(!celebEl){celebEl=new Audio();celebEl.setAttribute('playsinline','');celebEl.addEventListener('ended',endCeleb);try{const sn=ac.createMediaElementSource(celebEl);sn.connect(ac.destination)}catch(e){}}
